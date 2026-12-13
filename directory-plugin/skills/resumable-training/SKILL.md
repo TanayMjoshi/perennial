@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9 or newer. The toolkit uses the standard library only. The PyTorch template needs torch.
 metadata:
   author: Tanay Joshi
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Resumable training on machines that can vanish
@@ -24,7 +24,7 @@ those again is cheaper.
 
 | File | Holds | Write its code block to |
 |---|---|---|
-| `references/toolkit.md` | The toolkit. One file, standard library only. | `resumable_trainer.py` |
+| `references/toolkit.md` | The toolkit (Perennial). One file, standard library only. | `perennial.py` |
 | `references/crash-test.md` | Kills the job, restarts it, compares with an uninterrupted run. | `crash_test.py` |
 | `references/train-template.md` | A complete PyTorch job built on the toolkit. Start from this. | `train.py` |
 | `references/colab-notebook.md` | The cells of a Colab notebook: mount Drive, crash test, long run. | notebook cells |
@@ -38,9 +38,9 @@ script), so that the user can run everything again without the skill.
 ## Steps
 
 1. **Get the toolkit into the job.** Write the code block of
-   `references/toolkit.md` to `resumable_trainer.py` next to the job script
+   `references/toolkit.md` to `perennial.py` next to the job script
    (works without network, fixed version).
-   Then `from resumable_trainer import CheckpointedTrainer, run_sweep, save_atomic`.
+   Then `from perennial import CheckpointedTrainer, run_sweep, save_atomic`.
 2. **Write the job from `references/train-template.md`.** Keep its structure and
    replace the parts marked REPLACE. The output folder comes from the command
    line (`--out`), never from a constant in the code.

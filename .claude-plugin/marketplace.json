@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "bulletproof-training",
+      "name": "perennial",
       "source": "./",
       "description": "Makes training and long inference jobs on Colab, Kaggle and spot instances resumable: whole-state checkpoints, atomic writes, a done marker, and a kill-and-resume test."
     }

@@ -8,8 +8,8 @@ import pytest
 
 np = pytest.importorskip("numpy")
 
-import resumable_trainer as rt
-from resumable_trainer import CheckpointedTrainer, run_sweep, save_atomic
+import perennial as rt
+from perennial import CheckpointedTrainer, run_sweep, save_atomic
 
 
 class Killed(BaseException):
@@ -321,3 +321,37 @@ def test_sweep_skips_finished_runs_and_resumes_the_interrupted_one(tmp_path):
 
     assert sorted(out) == ["a", "b", "c"]
     assert len(trained) == len(set(trained)) == 9      # every epoch of every run once
+
+
+# ------------------------------------------------------------------ the old import name
+def test_old_import_name_still_works(tmp_path, monkeypatch):
+    """Code and articles written before 0.3.0 import ``resumable_trainer``."""
+    import resumable_trainer
+    from resumable_trainer import CheckpointedTrainer as OldTrainer
+    from resumable_trainer import capture_rng, load_json, restore_rng  # noqa: F401
+    from resumable_trainer import run_sweep as old_sweep, save_atomic as old_save
+
+    assert resumable_trainer is rt, "one module under two names, not a copy"
+    assert OldTrainer is CheckpointedTrainer and old_sweep is run_sweep and old_save is save_atomic
+    assert resumable_trainer.__version__ == rt.__version__
+
+    # what a test replaces under the old name is seen by the code, and the other way round
+    monkeypatch.setattr(resumable_trainer, "_clock", lambda: 123.0)
+    assert rt._clock() == 123.0
+
+    state = fresh_state()
+    OldTrainer(tmp_path, max_epochs=3).fit(state, noisy_epoch())
+    assert len(state["history"]) == 3 and (tmp_path / "results.json").exists()
+
+
+def test_old_import_name_works_in_a_new_process(tmp_path):
+    """The way an old script meets it: nothing imported before, old name first."""
+    import subprocess
+    import sys
+    code = ("from resumable_trainer import CheckpointedTrainer\n"
+            "import resumable_trainer, perennial\n"
+            "assert resumable_trainer is perennial\n"
+            "CheckpointedTrainer(%r, max_epochs=2).fit({}, lambda epoch, state: {'e': epoch})\n" % str(tmp_path))
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr
+    assert (tmp_path / "results.json").exists()

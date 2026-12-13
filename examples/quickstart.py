@@ -28,7 +28,7 @@ import numpy as np
 
 # make src/ importable without installing anything
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from resumable_trainer import CheckpointedTrainer  # noqa: E402
+from perennial import CheckpointedTrainer  # noqa: E402
 
 # WORK_DIR can be set from outside (the tests do); the default is ./.runs/linreg
 WORK_DIR = Path(os.environ.get("WORK_DIR")

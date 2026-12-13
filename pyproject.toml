@@ -3,9 +3,10 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "resumable-trainer"
+# Installed from GitHub only. On PyPI the name "perennial" belongs to another project.
+name = "perennial"
 dynamic = ["version"]
-description = "Resumable, idempotent training runs on ephemeral compute (Colab, Kaggle, spot instances)."
+description = "Perennial: resumable, deterministic training for Colab, Kaggle and spot instances, so a lost GPU costs seconds, not hours."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -23,15 +24,16 @@ dependencies = []
 test = ["pytest>=7", "numpy", "pyyaml"]
 
 [project.urls]
-Homepage = "https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"
-Walkthrough = "https://resumable-ml-training.vercel.app"
+Homepage = "https://github.com/TanayMjoshi/perennial"
+Walkthrough = "https://perennial-ml.vercel.app"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
-py-modules = ["resumable_trainer"]
+# resumable_trainer is the old import name, kept so that existing code and articles keep working.
+py-modules = ["perennial", "resumable_trainer"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.setuptools.dynamic]
-version = { attr = "resumable_trainer.__version__" }
+version = { attr = "perennial.__version__" }

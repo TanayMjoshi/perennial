@@ -48,7 +48,7 @@ followed by the complete code block of the reference file named in the table.
 
 | Cell | First line of the cell | Then the code block of |
 |---|---|---|
-| 3 | `%%writefile /content/resumable_trainer.py` | `toolkit.md` |
+| 3 | `%%writefile /content/perennial.py` | `toolkit.md` |
 | 4 | `%%writefile /content/crash_test.py` | `crash-test.md` |
 | 5 | `%%writefile /content/train.py` | `train-template.md`, adapted to the job |
 

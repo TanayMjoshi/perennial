@@ -16,13 +16,13 @@ final result is the same as if nothing had happened.
 One Python file, standard library only:
 
 ```bash
-pip install "git+https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"
+pip install "git+https://github.com/TanayMjoshi/perennial"
 ```
 
-or copy `src/resumable_trainer.py` from that repository next to the job script.
+or copy `src/perennial.py` from that repository next to the job script.
 
 ```python
-from resumable_trainer import CheckpointedTrainer, run_sweep, save_atomic
+from perennial import CheckpointedTrainer, run_sweep, save_atomic
 
 trainer = CheckpointedTrainer(work_dir=out, max_epochs=100,
                               save_fn=torch.save,

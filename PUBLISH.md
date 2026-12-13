@@ -2,8 +2,8 @@
 
 ## 1. Repo name & visibility
 
-**Recommended name:** `bulletproof-training`
-*(memorable, matches the article; alternatives: `resumable-training`, `never-lose-a-training-run`)*
+**Name:** `perennial` (the repository is `TanayMjoshi/perennial`; its first
+name, `Bulletproof-training-on-ephemeral-GPUs`, redirects to it).
 
 **Visibility: Public.** The whole point is discoverability — recruiters check
 GitHub, and Pages only serves the interactive page from a public repo (free
@@ -19,8 +19,8 @@ git add .
 git commit -m "Resumable, idempotent training on ephemeral GPUs"
 git branch -M main
 
-# create an empty repo named bulletproof-training on github.com first, then:
-git remote add origin https://github.com/<your-username>/bulletproof-training.git
+# create an empty repo named perennial on github.com first, then:
+git remote add origin https://github.com/<your-username>/perennial.git
 git push -u origin main
 ```
 
@@ -30,7 +30,7 @@ git push -u origin main
 2. **Source:** Deploy from a branch
 3. **Branch:** `main`, **Folder:** `/docs`
 4. Save. In ~1 minute your page is live at:
-   `https://<your-username>.github.io/bulletproof-training/`
+   `https://<your-username>.github.io/perennial/`
 5. Put that URL in the README (replace the placeholder) and in your article CTAs.
 
 ## 4. Make it work for you

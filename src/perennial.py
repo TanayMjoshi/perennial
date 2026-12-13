@@ -1,8 +1,8 @@
 """
-resumable_trainer.py
-====================
+perennial.py
+============
 
-A tiny, framework-agnostic toolkit for making training runs *resumable* and
+Perennial: a tiny, framework-agnostic toolkit for making training runs *resumable* and
 *idempotent* on ephemeral compute (Colab, Kaggle, spot instances) — so a
 disconnect costs seconds, not hours.
 
@@ -28,6 +28,10 @@ Added in 0.2.0 (all optional, old code runs unchanged):
   * ``trainer.request_stop()``: early stopping, called inside the epoch function.
   * ``save_every_minutes``: checkpoint by the clock instead of by epoch count.
 
+Renamed in 0.3.0: this module was ``resumable_trainer`` before. The old name
+still works (``from resumable_trainer import CheckpointedTrainer``); it is the
+same module under a second name.
+
 Author: Tanay Joshi · MIT License
 """
 
@@ -47,7 +51,7 @@ try:  # NumPy is optional — we only touch it if it's importable.
 except Exception:  # pragma: no cover
     _np = None
 
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 
 # Clock for the time-based cadence. A module-level name so that tests can
 # replace it.

@@ -5,8 +5,8 @@ license: MIT
 compatibility: Python 3.9 or newer. The toolkit uses the standard library only. The PyTorch template needs torch.
 metadata:
   author: Tanay Joshi
-  version: "0.2.1"
-  source: https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+  version: "0.3.0"
+  source: https://github.com/TanayMjoshi/perennial
 ---
 
 # Resumable training on machines that can vanish
@@ -25,7 +25,7 @@ those again is cheaper.
 
 | File | Purpose |
 |---|---|
-| `scripts/resumable_trainer.py` | The toolkit. One file, standard library only. |
+| `scripts/perennial.py` | The toolkit (Perennial). One file, standard library only. |
 | `scripts/crash_test.py` | Kills the job, restarts it, compares with an uninterrupted run. |
 | `assets/train_template.py` | A complete PyTorch job built on the toolkit. Start from this. |
 | `assets/colab_template.ipynb` | Colab notebook: mount Drive, crash test, long run. |
@@ -36,10 +36,10 @@ job script), so that the user can run everything again without the skill.
 
 ## Steps
 
-1. **Get the toolkit into the job.** Either copy `scripts/resumable_trainer.py`
+1. **Get the toolkit into the job.** Either copy `scripts/perennial.py`
    next to the job script (works without network, fixed version), or install it:
-   `pip install "git+https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"`.
-   Then `from resumable_trainer import CheckpointedTrainer, run_sweep, save_atomic`.
+   `pip install "git+https://github.com/TanayMjoshi/perennial"`.
+   Then `from perennial import CheckpointedTrainer, run_sweep, save_atomic`.
 2. **Write the job from `assets/train_template.py`.** Keep its structure and
    replace the parts marked REPLACE. The output folder comes from the command
    line (`--out`), never from a constant in the code.

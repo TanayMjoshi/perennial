@@ -1,14 +1,14 @@
 {
-  "name": "bulletproof-training",
-  "version": "0.2.1",
+  "name": "perennial",
+  "version": "0.3.0",
   "description": "Makes training and long inference jobs on Colab, Kaggle and spot instances resumable: whole-state checkpoints, atomic writes, a done marker, and a kill-and-resume test.",
   "author": {
     "name": "Tanay Joshi",
     "url": "https://github.com/TanayMjoshi"
   },
-  "homepage": "https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs",
-  "repository": "https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs",
-  "supportUrl": "https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs/issues",
+  "homepage": "https://github.com/TanayMjoshi/perennial",
+  "repository": "https://github.com/TanayMjoshi/perennial",
+  "supportUrl": "https://github.com/TanayMjoshi/perennial/issues",
   "license": "MIT",
   "keywords": ["machine-learning", "checkpointing", "colab", "kaggle", "spot-instances", "pytorch"]
 }

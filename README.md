@@ -1,10 +1,10 @@
-# Bulletproof training on ephemeral GPUs
+# Perennial — Bulletproof training on ephemeral GPUs
 
-> Make ML training runs **resumable** and **idempotent** on free or pre-emptible
-> compute (Colab, Kaggle, spot instances) — so a disconnect costs **seconds, not hours**.
+> Resumable, deterministic training for Colab, Kaggle and spot instances — so a
+> lost GPU costs **seconds, not hours**.
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
-![Tests](https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/TanayMjoshi/perennial/actions/workflows/tests.yml/badge.svg)
 ![Dependencies](https://img.shields.io/badge/core-zero%20dependencies-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
@@ -12,13 +12,21 @@ A small, runnable reference implementation of a pattern I use for every long
 training run. The core toolkit has **no framework dependency** — it runs with
 the standard library — and there's a PyTorch version that mirrors it one-to-one.
 
-**▶ Interactive walkthrough:** https://resumable-ml-training.vercel.app
+**▶ Interactive walkthrough:** https://perennial-ml.vercel.app
+
+Ephemeral GPUs die without warning. A perennial survives a hard die-back and
+returns intact from its roots; here the roots are a checkpoint on durable storage.
+
+> **Renamed.** This project was called *Bulletproof training on ephemeral GPUs*
+> and its module `resumable_trainer`. Old links to the repository redirect
+> here, and `from resumable_trainer import CheckpointedTrainer` still works:
+> it is the same module under its old name.
 
 Three ways to use it:
 
 | You want | Do this |
 |---|---|
-| the toolkit in your own code | `pip install "git+https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"` |
+| the toolkit in your own code | `pip install "git+https://github.com/TanayMjoshi/perennial"` |
 | your AI assistant to apply it by itself | install the [skill or plugin](#use-it-from-your-ai-assistant) |
 | an assistant that does not read skills | give it [`AGENTS.md`](AGENTS.md) |
 
@@ -30,8 +38,8 @@ No GPU, no dataset, no heavy install. This trains a tiny model, and you can
 kill it mid-run and watch it resume exactly where it left off:
 
 ```bash
-git clone https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs.git
-cd Bulletproof-training-on-ephemeral-GPUs
+git clone https://github.com/TanayMjoshi/perennial.git
+cd perennial
 pip install numpy
 
 python examples/quickstart.py            # trains to completion, checkpointing each epoch
@@ -74,8 +82,9 @@ the short version:
 ```
 .
 ├── src/
-│   └── resumable_trainer.py     # the toolkit: atomic save, full-state checkpoint,
-│                                #   done-marker sweeps, resume, zero dependencies
+│   ├── perennial.py             # the toolkit: atomic save, full-state checkpoint,
+│   │                            #   done-marker sweeps, resume, zero dependencies
+│   └── resumable_trainer.py     # the old import name: the same module, kept for old code
 ├── examples/
 │   ├── quickstart.py            # NumPy demo: run it, kill it, watch it resume
 │   └── pytorch_reference.py     # the same pattern in real PyTorch (matches the article)
@@ -98,14 +107,18 @@ the short version:
 ## Using the toolkit in your own code
 
 ```bash
-pip install "git+https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"
+pip install "git+https://github.com/TanayMjoshi/perennial"
 ```
 
 The core has no dependencies. If you prefer, copy the single file
-`src/resumable_trainer.py` next to your script instead.
+`src/perennial.py` next to your script instead.
+
+Install it from GitHub as shown. It is not on PyPI: the name `perennial` there
+belongs to a different, unrelated project, so `pip install perennial` does not
+give you this toolkit.
 
 ```python
-from resumable_trainer import CheckpointedTrainer
+from perennial import CheckpointedTrainer
 
 trainer = CheckpointedTrainer(work_dir="/mnt/durable/run-001", max_epochs=100)
 
@@ -166,14 +179,14 @@ storage, and has to pass a kill-and-resume test before it calls the job done.
 **Claude Code (plugin).** One command inside Claude Code:
 
 ```
-/plugin install bulletproof-training --marketplace TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+/plugin install perennial --marketplace TanayMjoshi/perennial
 ```
 
 On versions before 2.1.275, in two steps:
 
 ```
-/plugin marketplace add TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
-/plugin install bulletproof-training@tanaymjoshi
+/plugin marketplace add TanayMjoshi/perennial
+/plugin install perennial@tanaymjoshi
 ```
 
 **Any tool that reads Agent Skills.** The folder
@@ -189,7 +202,7 @@ for the job. It is the same checklist in one plain file.
 
 What the assistant is told to do, in short:
 
-1. build the job on `resumable_trainer.py`, from the PyTorch template;
+1. build the job on `perennial.py`, from the PyTorch template;
 2. check the five ideas above, one by one, against the code;
 3. put the run folder on storage that outlives the machine (Drive on Colab,
    persistent files on Kaggle, a persistent volume on a spot instance);

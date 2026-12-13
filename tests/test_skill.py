@@ -16,7 +16,7 @@ import pytest
 
 yaml = pytest.importorskip("yaml")
 
-import resumable_trainer
+import perennial
 
 SKILL_NAME = "resumable-training"
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -84,7 +84,7 @@ def test_manifests_and_versions_agree(repo, skill):
     assert entry["source"] == "./"               # the plugin is this repository
     assert (repo / "skills" / SKILL_NAME / "SKILL.md").is_file()   # where a plugin keeps skills
 
-    assert plugin["version"] == meta["metadata"]["version"] == resumable_trainer.__version__
+    assert plugin["version"] == meta["metadata"]["version"] == perennial.__version__
 
 
 def test_plugin_icon_is_a_square_png_of_the_size_the_directory_asks_for(repo):
@@ -99,7 +99,7 @@ def test_plugin_icon_is_a_square_png_of_the_size_the_directory_asks_for(repo):
 # ------------------------------------------------------------------ the crash test itself
 GOOD_JOB = """
     import os, random, sys
-    from resumable_trainer import CheckpointedTrainer
+    from perennial import CheckpointedTrainer
     CRASH_AT = int(os.environ.get("CRASH_AT", "0"))
     random.seed(0)
     def one_epoch(epoch, state):
@@ -189,7 +189,7 @@ def test_directory_edition_holds_only_files_the_directory_accepts(directory):
 
 def test_directory_edition_code_blocks_are_the_real_files(repo, skill, directory):
     refs = directory / "skills" / SKILL_NAME / "references"
-    pairs = {"toolkit.md": repo / "src" / "resumable_trainer.py",
+    pairs = {"toolkit.md": repo / "src" / "perennial.py",
              "crash-test.md": skill / "scripts" / "crash_test.py",
              "train-template.md": skill / "assets" / "train_template.py"}
     for name, source in pairs.items():
@@ -219,7 +219,7 @@ def test_directory_edition_written_out_passes_the_crash_test(directory, tmp_path
     refs = directory / "skills" / SKILL_NAME / "references"
     job = tmp_path / "job"
     job.mkdir()
-    for name, target in {"toolkit.md": "resumable_trainer.py", "crash-test.md": "crash_test.py",
+    for name, target in {"toolkit.md": "perennial.py", "crash-test.md": "crash_test.py",
                          "train-template.md": "train.py"}.items():
         (job / target).write_text(code_block(refs / name))
     r = subprocess.run([sys.executable, "crash_test.py", "--crash-at", "3", "--work", str(tmp_path / "w"),

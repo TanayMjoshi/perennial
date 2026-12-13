@@ -6,7 +6,7 @@ The skill folder must work alone (an assistant may get only that folder), so it
 carries a copy of the toolkit and a Colab notebook that contains the template
 job. Both are generated here, never edited by hand:
 
-  src/resumable_trainer.py                -> skills/resumable-training/scripts/resumable_trainer.py
+  src/perennial.py                        -> skills/resumable-training/scripts/perennial.py
   skills/.../assets/train_template.py     -> skills/.../assets/colab_template.ipynb  (cell 4)
   all of the above                        -> directory-plugin/   (the edition for the plugin directory)
 
@@ -28,7 +28,7 @@ REPO = Path(__file__).resolve().parents[1]
 SKILL = REPO / "skills" / "resumable-training"
 DIRECTORY = REPO / "directory-plugin"
 DIR_SKILL = DIRECTORY / "skills" / "resumable-training"
-GIT_URL = "https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"
+GIT_URL = "https://github.com/TanayMjoshi/perennial"
 
 
 NB_INTRO = """
@@ -113,8 +113,8 @@ TOOLKIT = '{GIT_URL}'
 REF = 'main'
 !pip -q install "git+{{TOOLKIT}}@{{REF}}"
 !wget -q -O /content/crash_test.py "{GIT_URL.replace('github.com', 'raw.githubusercontent.com')}/{{REF}}/skills/resumable-training/scripts/crash_test.py"
-import resumable_trainer
-print('toolkit version', resumable_trainer.__version__)
+import perennial
+print('toolkit version', perennial.__version__)
 """),
         code("%%writefile /content/train.py\n" + template),
         code(NB_CRASH),
@@ -153,7 +153,7 @@ def directory_skill_md() -> str:
     t = (SKILL / "SKILL.md").read_text()
     t = swap(t, """| File | Purpose |
 |---|---|
-| `scripts/resumable_trainer.py` | The toolkit. One file, standard library only. |
+| `scripts/perennial.py` | The toolkit (Perennial). One file, standard library only. |
 | `scripts/crash_test.py` | Kills the job, restarts it, compares with an uninterrupted run. |
 | `assets/train_template.py` | A complete PyTorch job built on the toolkit. Start from this. |
 | `assets/colab_template.ipynb` | Colab notebook: mount Drive, crash test, long run. |
@@ -163,7 +163,7 @@ files you use into the project of the user (toolkit and crash test next to the
 job script), so that the user can run everything again without the skill.
 """, """| File | Holds | Write its code block to |
 |---|---|---|
-| `references/toolkit.md` | The toolkit. One file, standard library only. | `resumable_trainer.py` |
+| `references/toolkit.md` | The toolkit (Perennial). One file, standard library only. | `perennial.py` |
 | `references/crash-test.md` | Kills the job, restarts it, compares with an uninterrupted run. | `crash_test.py` |
 | `references/train-template.md` | A complete PyTorch job built on the toolkit. Start from this. | `train.py` |
 | `references/colab-notebook.md` | The cells of a Colab notebook: mount Drive, crash test, long run. | notebook cells |
@@ -174,14 +174,14 @@ of the skill holds its code as text: each reference file has one code block
 to a file in the project of the user (toolkit and crash test next to the job
 script), so that the user can run everything again without the skill.
 """)
-    t = swap(t, """1. **Get the toolkit into the job.** Either copy `scripts/resumable_trainer.py`
+    t = swap(t, """1. **Get the toolkit into the job.** Either copy `scripts/perennial.py`
    next to the job script (works without network, fixed version), or install it:
-   `pip install "git+https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs"`.
+   `pip install "git+https://github.com/TanayMjoshi/perennial"`.
    Then""", """1. **Get the toolkit into the job.** Write the code block of
-   `references/toolkit.md` to `resumable_trainer.py` next to the job script
+   `references/toolkit.md` to `perennial.py` next to the job script
    (works without network, fixed version).
    Then""")
-    t = swap(t, "  source: https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs\n", "")
+    t = swap(t, "  source: https://github.com/TanayMjoshi/perennial\n", "")
     t = swap(t, "2. **Write the job from `assets/train_template.py`.**",
              "2. **Write the job from `references/train-template.md`.**")
     t = swap(t, "Then run the test with small settings (a few epochs,",
@@ -209,7 +209,7 @@ def directory_colab_md() -> str:
         "followed by the complete code block of the reference file named in the table.", "",
         "| Cell | First line of the cell | Then the code block of |",
         "|---|---|---|",
-        "| 3 | `%%writefile /content/resumable_trainer.py` | `toolkit.md` |",
+        "| 3 | `%%writefile /content/perennial.py` | `toolkit.md` |",
         "| 4 | `%%writefile /content/crash_test.py` | `crash-test.md` |",
         "| 5 | `%%writefile /content/train.py` | `train-template.md`, adapted to the job |", "",
         "## Cell 6: crash test", "",
@@ -225,7 +225,7 @@ def directory_colab_md() -> str:
 # the policy check of the directory refuses install steps, download and shell
 # commands, package manager names and web addresses in a community plugin
 # (tests/test_skill.py holds the folder to that).
-DIRECTORY_README = """# Bulletproof training (plugin directory edition)
+DIRECTORY_README = """# Perennial (plugin directory edition)
 
 This plugin gives an AI coding assistant one skill, `resumable-training`. The
 skill makes long training and inference jobs survive a machine that can
@@ -256,7 +256,7 @@ This folder is the edition for the plugin directory, in which every script is
 a code block inside a Markdown file. It is generated by `tools/sync_skill.py`
 from the files in the main repository, so do not edit it by hand. The main
 repository also holds the Python package, the tests and the full article:
-https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+https://github.com/TanayMjoshi/perennial
 
 ## Licence
 
@@ -275,7 +275,7 @@ def directory_edition() -> dict:
         refs / "toolkit.md": reference(
             "The toolkit", "One file, standard library only. It holds `CheckpointedTrainer`, "
             "`run_sweep`, `save_atomic` and the helpers for random-generator state.",
-            "resumable_trainer.py", (REPO / "src" / "resumable_trainer.py").read_text()),
+            "perennial.py", (REPO / "src" / "perennial.py").read_text()),
         refs / "crash-test.md": reference(
             "The crash test", "Runs a job three times (to the end, killed, restarted) and compares "
             "all output files. The skill explains how to call it.",
@@ -290,7 +290,7 @@ def directory_edition() -> dict:
 
 def generated() -> dict:
     files = {
-        SKILL / "scripts" / "resumable_trainer.py": (REPO / "src" / "resumable_trainer.py").read_text(),
+        SKILL / "scripts" / "perennial.py": (REPO / "src" / "perennial.py").read_text(),
         SKILL / "assets" / "colab_template.ipynb": notebook(),
     }
     files.update(directory_edition())

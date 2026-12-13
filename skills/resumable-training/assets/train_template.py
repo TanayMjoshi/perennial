@@ -11,7 +11,7 @@ few seconds on a CPU, so you can try the crash test before you change anything:
     CRASH_AT=3 python train_template.py --out runs/killed    # dies before epoch 4
     python train_template.py --out runs/killed               # resumes, same result
 
-It needs resumable_trainer.py next to this file, or on the import path.
+It needs perennial.py next to this file, or on the import path.
 
 The five ideas, as used here:
   1. whole state: weights, optimiser, schedule, best weights, patience counter,
@@ -33,7 +33,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))    # toolkit next to this file
-from resumable_trainer import CheckpointedTrainer, save_atomic  # noqa: E402
+from perennial import CheckpointedTrainer, save_atomic  # noqa: E402
 
 # Crash test only: CRASH_AT=3 kills the process before epoch 4, with no clean-up.
 CRASH_AT = int(os.environ.get("CRASH_AT", "0"))
