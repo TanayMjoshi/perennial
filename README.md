@@ -1,4 +1,4 @@
-# Perennial — Bulletproof training on ephemeral GPUs
+# Perennial — Resilient training on ephemeral GPUs
 
 > Resumable, deterministic training for Colab, Kaggle and spot instances — so a
 > lost GPU costs **seconds, not hours**.
