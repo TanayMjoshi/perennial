@@ -3,8 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-# Installed from GitHub only. On PyPI the name "perennial" belongs to another project.
-name = "perennial"
+# The package is "perennial-ml" because the name "perennial" on PyPI belongs to another project.
+# The import name is "perennial" (and, for old code, "resumable_trainer").
+name = "perennial-ml"
 dynamic = ["version"]
 description = "Perennial: resumable, deterministic training for Colab, Kaggle and spot instances, so a lost GPU costs seconds, not hours."
 readme = "README.md"

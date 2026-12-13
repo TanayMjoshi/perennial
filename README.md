@@ -113,9 +113,10 @@ pip install "git+https://github.com/TanayMjoshi/perennial"
 The core has no dependencies. If you prefer, copy the single file
 `src/perennial.py` next to your script instead.
 
-Install it from GitHub as shown. It is not on PyPI: the name `perennial` there
-belongs to a different, unrelated project, so `pip install perennial` does not
-give you this toolkit.
+Install it from GitHub as shown; it is not on PyPI yet. The package is called
+`perennial-ml` and you import it as `perennial`. Do not run
+`pip install perennial`: that name on PyPI belongs to a different, unrelated
+project.
 
 ```python
 from perennial import CheckpointedTrainer
