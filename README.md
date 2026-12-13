@@ -22,13 +22,14 @@ returns intact from its roots; here the roots are a checkpoint on durable storag
 > here, and `from resumable_trainer import CheckpointedTrainer` still works:
 > it is the same module under its old name.
 
-Three ways to use it:
+Four ways to use it:
 
 | You want | Do this |
 |---|---|
 | the toolkit in your own code | `pip install "git+https://github.com/TanayMjoshi/perennial"` |
 | your AI assistant to apply it by itself | install the [skill or plugin](#use-it-from-your-ai-assistant) |
 | an assistant that does not read skills | give it [`AGENTS.md`](AGENTS.md) |
+| to check code you already have | run [`perennial-audit`](#audit-code-you-already-have) on it |
 
 ---
 
@@ -84,19 +85,22 @@ the short version:
 ├── src/
 │   ├── perennial.py             # the toolkit: atomic save, full-state checkpoint,
 │   │                            #   done-marker sweeps, resume, zero dependencies
+│   ├── perennial_audit.py       # the audit: reads training code, points at what a lost machine breaks
 │   └── resumable_trainer.py     # the old import name: the same module, kept for old code
 ├── examples/
 │   ├── quickstart.py            # NumPy demo: run it, kill it, watch it resume
-│   └── pytorch_reference.py     # the same pattern in real PyTorch (matches the article)
+│   ├── pytorch_reference.py     # the same pattern in real PyTorch (matches the article)
+│   └── fragile_train.py         # a loop that loses everything: a target for the audit
 ├── skills/
-│   └── resumable-training/      # the Agent Skill: instructions, toolkit copy,
-│                                #   crash test, PyTorch template, Colab notebook
+│   ├── resumable-training/      # the Agent Skill: instructions, toolkit copy,
+│   │                            #   crash test, PyTorch template, Colab notebook
+│   └── audit/                   # the Agent Skill behind /perennial:audit
 ├── .claude-plugin/              # Claude Code plugin and marketplace manifests
 ├── directory-plugin/            # generated: the same plugin with every script as a Markdown
 │                                #   code block, the form the plugin directory accepts
 ├── AGENTS.md                    # the same rules as one plain file, for any assistant
 ├── tests/                       # kill a run, resume it, compare with an uninterrupted one
-├── tools/sync_skill.py          # regenerates the toolkit copy, the notebook and directory-plugin/
+├── tools/sync_skill.py          # regenerates the script copies, the notebook and directory-plugin/
 ├── docs/
 │   └── index.html               # the interactive walkthrough (deployed on Vercel)
 ├── assets/                      # diagram (PNG + SVG)
@@ -170,6 +174,52 @@ results = trainer.fit(state, train_one_epoch, on_resume=on_resume, on_finish=on_
 A complete PyTorch job that uses all four is
 [`skills/resumable-training/assets/train_template.py`](skills/resumable-training/assets/train_template.py).
 
+## Audit code you already have
+
+Before you start a long run, let the audit read your training code. It does
+not run or change anything. It reads Python files and notebooks and lists,
+with file and line, what a vanished machine would break:
+
+```bash
+perennial-audit examples/fragile_train.py
+```
+
+```text
+perennial audit: 1 file(s) read, 1 with findings
+
+examples/fragile_train.py
+  CHECK  rule 1  line 13: The random generators are seeded, but their state is not in a checkpoint. ...
+  RISK   rule 1  line 18: `optimizer` (optimiser) is created here, but `optimizer.state_dict()` is never saved. ...
+  RISK   rule 1  line 19: `scheduler` (learning-rate schedule) is created here, but `scheduler.state_dict()` is never saved. ...
+  RISK   rule 5  line 21: The epoch loop always starts at the beginning and nothing in this file loads a checkpoint. ...
+  RISK   rule 1  line 27: The only thing saved is one `state_dict()`. ...
+  RISK   rule 2  line 27: `torch.save(...)` writes the file in place. ...
+  RISK   rule 4  line 27: `/content/checkpoints/model.pt`: /content is Colab's own disk, lost on a disconnect. ...
+
+Summary: 6 RISK, 1 CHECK
+```
+
+`RISK` loses work as the code stands. `CHECK` is often wrong and needs a look.
+`--strict` gives exit code 1 when there is a `RISK` (for CI), `--json` prints
+the findings as JSON, and with no path it reads the current folder. The
+command comes with the package; without the package, run the one file
+[`src/perennial_audit.py`](src/perennial_audit.py) with Python.
+
+What it is not: a proof. The script works on names and patterns, so it can
+miss a problem and it can flag correct code. It does not check the third idea
+(the done marker) at all, and it cannot tell whether your checkpoint holds
+everything the next epoch needs. The proof stays the kill-and-resume test.
+
+In Claude Code the plugin adds the same audit as a command:
+
+```
+/perennial:audit train.py
+```
+
+There the assistant runs the script, reads the flagged lines, checks by
+reading what the script cannot see, and prints one verdict per idea with file
+and line. It changes no file.
+
 ## Use it from your AI assistant
 
 The repository carries the pattern in a form that coding assistants can apply
@@ -190,9 +240,10 @@ On versions before 2.1.275, in two steps:
 /plugin install perennial@tanaymjoshi
 ```
 
-**Any tool that reads Agent Skills.** The folder
-[`skills/resumable-training/`](skills/resumable-training/) follows the open
-[Agent Skills](https://agentskills.io) format and works alone. Copy it into
+**Any tool that reads Agent Skills.** The folders
+[`skills/resumable-training/`](skills/resumable-training/) and
+[`skills/audit/`](skills/audit/) follow the open
+[Agent Skills](https://agentskills.io) format, and each works alone. Copy them into
 the skills folder of your tool (for Claude Code: `~/.claude/skills/`), or
 upload it as a zip where your tool accepts skill uploads.
 
@@ -216,7 +267,7 @@ What the assistant is told to do, in short:
 ```bash
 pip install -e ".[test]"
 pytest                          # add torch to also run the PyTorch tests
-python tools/sync_skill.py      # after a change to the toolkit, the template or SKILL.md
+python tools/sync_skill.py      # after a change to the toolkit, the audit, the template or a SKILL.md
 ```
 
 The tests kill runs in the middle and require the resumed result to be

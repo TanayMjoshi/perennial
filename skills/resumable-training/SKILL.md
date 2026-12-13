@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9 or newer. The toolkit uses the standard library only. The PyTorch template needs torch.
 metadata:
   author: Tanay Joshi
-  version: "0.3.0"
+  version: "0.4.0"
   source: https://github.com/TanayMjoshi/perennial
 ---
 
