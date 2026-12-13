@@ -97,8 +97,8 @@ The full version — with runnable code for every step (the atomic-save helper, 
 
 I write about the unglamorous engineering that makes ML actually ship.
 
-- 🔗 Interactive walkthrough — https://resumable-ml-training.vercel.app
-- 💻 Runnable code (MIT) — https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+- 🔗 Interactive walkthrough — https://perennial-ml.vercel.app
+- 💻 Runnable code (MIT) — https://github.com/TanayMjoshi/perennial
 - 💼 LinkedIn — https://www.linkedin.com/in/tanay-joshi-2a3bba1ab/
 - 🐦 X / Twitter — https://x.com/MysteryMan60934
 

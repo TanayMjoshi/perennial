@@ -69,10 +69,10 @@ Smoke test: kill a run mid-training, restart, and check the LR picks up smoothly
 Once it's in place, a disconnect stops being a disaster and becomes a shrug.
 
 I built an interactive version where you can break a training run yourself and watch it resume:
-https://resumable-ml-training.vercel.app
+https://perennial-ml.vercel.app
 
 Runnable code (clone it, kill it, watch it resume):
-https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+https://github.com/TanayMjoshi/perennial
 
 **Pinned reply (post right after the thread):**
 Full written version with all the code 👇

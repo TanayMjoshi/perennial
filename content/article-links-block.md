@@ -9,7 +9,7 @@ All URLs are live. Keep it identical everywhere — consistency builds the brand
 
 Put this right under the cover image / first paragraph:
 
-> ▶ **Prefer to play with it?** There's an [interactive version of this article](https://resumable-ml-training.vercel.app) where you can break things yourself — disconnect a training run, watch it resume.
+> ▶ **Prefer to play with it?** There's an [interactive version of this article](https://perennial-ml.vercel.app) where you can break things yourself — disconnect a training run, watch it resume.
 
 ---
 
@@ -23,8 +23,8 @@ Paste this as the final section:
 
 I write about the unglamorous engineering that makes ML actually ship.
 
-- 🔗 **Interactive walkthrough** — https://resumable-ml-training.vercel.app
-- 💻 **Runnable code (MIT)** — https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+- 🔗 **Interactive walkthrough** — https://perennial-ml.vercel.app
+- 💻 **Runnable code (MIT)** — https://github.com/TanayMjoshi/perennial
 - 💼 **LinkedIn** — https://www.linkedin.com/in/tanay-joshi-2a3bba1ab/
 - 🐦 **X / Twitter** — https://x.com/MysteryMan60934
 
@@ -43,8 +43,8 @@ If this saved you a training run, a ⭐ on the repo or a follow means a lot.
 
 | What | URL |
 |---|---|
-| Interactive site | https://resumable-ml-training.vercel.app |
-| GitHub repo | https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs |
+| Interactive site | https://perennial-ml.vercel.app |
+| GitHub repo | https://github.com/TanayMjoshi/perennial |
 | GitHub profile | https://github.com/TanayMjoshi |
 | LinkedIn | https://www.linkedin.com/in/tanay-joshi-2a3bba1ab/ |
 | X / Twitter | https://x.com/MysteryMan60934 |

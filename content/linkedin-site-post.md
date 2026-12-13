@@ -29,9 +29,9 @@ Link in the comments 👇
 ## First comment (put the link here)
 
 ```
-Try it (and try to break it): https://resumable-ml-training.vercel.app
+Try it (and try to break it): https://perennial-ml.vercel.app
 
-It's a single self-contained page that runs entirely in the browser. Code's on GitHub if you want to see how it works: https://github.com/TanayMjoshi/Bulletproof-training-on-ephemeral-GPUs
+It's a single self-contained page that runs entirely in the browser. Code's on GitHub if you want to see how it works: https://github.com/TanayMjoshi/perennial
 ```
 
 ## Hashtags (add to the post body, end)
