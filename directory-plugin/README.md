@@ -1,12 +1,14 @@
 # Perennial (plugin directory edition)
 
-This plugin gives an AI coding assistant one skill, `resumable-training`. The
-skill makes long training and inference jobs survive a machine that can
-vanish: Google Colab, Kaggle, spot or preemptible instances, and clusters with
-time limits. After a disconnect the user runs the same command again and the
-job continues where it stopped.
+This plugin gives an AI coding assistant two skills. `resumable-training`
+makes long training and inference jobs survive a machine that can vanish:
+Google Colab, Kaggle, spot or preemptible instances, and clusters with time
+limits. After a disconnect the user runs the same command again and the job
+continues where it stopped. `audit` reads training code that already exists
+and reports, with file and line, what such a machine would break. It changes
+no file.
 
-## What the skill does
+## What the skills do
 
 - It applies five rules: checkpoint the whole state, write every file
   atomically, write the done marker last, keep state on durable storage, and
@@ -14,11 +16,13 @@ job continues where it stopped.
 - It brings a small Python toolkit with no dependencies, a job template for
   PyTorch, and the cells of a Colab notebook.
 - It requires a kill-and-resume test before a job is called done.
+- The audit checks the same five rules by reading, helped by a small script
+  that reads the code without running it, and prints one verdict per rule.
 
 ## What data it sends
 
-None. The plugin has one skill and nothing else: no server, no hooks, no
-commands and no programs. It collects nothing and contacts no service. The
+None. The plugin has two skills and nothing else: no server, no hooks and
+no programs. It collects nothing and contacts no service. The
 code it holds is text inside Markdown files, which the assistant writes into
 the project of the user. That code runs only on the machine of the user and
 writes only to the folder the user chooses.

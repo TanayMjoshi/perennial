@@ -1,7 +1,7 @@
 {
   "name": "perennial",
-  "version": "0.3.0",
-  "description": "Makes training and long inference jobs on Colab, Kaggle and spot instances resumable: whole-state checkpoints, atomic writes, a done marker, and a kill-and-resume test.",
+  "version": "0.4.0",
+  "description": "Makes training and long inference jobs on Colab, Kaggle and spot instances resumable: whole-state checkpoints, atomic writes, a done marker, and a kill-and-resume test. Also audits existing training code before a long run.",
   "author": {
     "name": "Tanay Joshi",
     "url": "https://github.com/TanayMjoshi"

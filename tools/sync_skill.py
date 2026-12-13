@@ -7,6 +7,7 @@ carries a copy of the toolkit and a Colab notebook that contains the template
 job. Both are generated here, never edited by hand:
 
   src/perennial.py                        -> skills/resumable-training/scripts/perennial.py
+  src/perennial_audit.py                  -> skills/audit/scripts/perennial_audit.py
   skills/.../assets/train_template.py     -> skills/.../assets/colab_template.ipynb  (cell 4)
   all of the above                        -> directory-plugin/   (the edition for the plugin directory)
 
@@ -28,6 +29,8 @@ REPO = Path(__file__).resolve().parents[1]
 SKILL = REPO / "skills" / "resumable-training"
 DIRECTORY = REPO / "directory-plugin"
 DIR_SKILL = DIRECTORY / "skills" / "resumable-training"
+AUDIT = REPO / "skills" / "audit"
+DIR_AUDIT = DIRECTORY / "skills" / "audit"
 GIT_URL = "https://github.com/TanayMjoshi/perennial"
 
 
@@ -193,6 +196,31 @@ script), so that the user can run everything again without the skill.
     return t
 
 
+def directory_audit_md() -> str:
+    t = (AUDIT / "SKILL.md").read_text()
+    t = swap(t, """| File | Purpose |
+|---|---|
+| `scripts/perennial_audit.py` | Reads Python files and notebooks without running them and lists risky lines. One file, standard library only. |
+
+The path is relative to the folder of this skill. The files to audit are in
+the project of the user. So run the script from the project folder and give
+the script by its full path.
+""", """| File | Holds | Write its code block to |
+|---|---|---|
+| `references/audit-script.md` | Reads Python files and notebooks without running them and lists risky lines. One file, standard library only. | `perennial_audit.py` |
+
+The path is relative to the folder of this skill. This edition of the skill
+holds its code as text: write the code block, complete and unchanged, to a
+file outside the project of the user (a temporary folder), so that the audit
+adds nothing to the project. Then run the script from the project folder and
+give the script by its full path.
+""")
+    t = swap(t, "  source: https://github.com/TanayMjoshi/perennial\n", "")
+    t = swap(t, "python scripts/perennial_audit.py train.py src/", "python perennial_audit.py train.py src/")
+    t = swap(t, "Here `scripts/perennial_audit.py` stands for", "Here `perennial_audit.py` stands for")
+    return t
+
+
 def directory_colab_md() -> str:
     def block(text: str) -> str:
         return "```python\n" + text.strip("\n") + "\n```\n"
@@ -227,13 +255,15 @@ def directory_colab_md() -> str:
 # (tests/test_skill.py holds the folder to that).
 DIRECTORY_README = """# Perennial (plugin directory edition)
 
-This plugin gives an AI coding assistant one skill, `resumable-training`. The
-skill makes long training and inference jobs survive a machine that can
-vanish: Google Colab, Kaggle, spot or preemptible instances, and clusters with
-time limits. After a disconnect the user runs the same command again and the
-job continues where it stopped.
+This plugin gives an AI coding assistant two skills. `resumable-training`
+makes long training and inference jobs survive a machine that can vanish:
+Google Colab, Kaggle, spot or preemptible instances, and clusters with time
+limits. After a disconnect the user runs the same command again and the job
+continues where it stopped. `audit` reads training code that already exists
+and reports, with file and line, what such a machine would break. It changes
+no file.
 
-## What the skill does
+## What the skills do
 
 - It applies five rules: checkpoint the whole state, write every file
   atomically, write the done marker last, keep state on durable storage, and
@@ -241,11 +271,13 @@ job continues where it stopped.
 - It brings a small Python toolkit with no dependencies, a job template for
   PyTorch, and the cells of a Colab notebook.
 - It requires a kill-and-resume test before a job is called done.
+- The audit checks the same five rules by reading, helped by a small script
+  that reads the code without running it, and prints one verdict per rule.
 
 ## What data it sends
 
-None. The plugin has one skill and nothing else: no server, no hooks, no
-commands and no programs. It collects nothing and contacts no service. The
+None. The plugin has two skills and nothing else: no server, no hooks and
+no programs. It collects nothing and contacts no service. The
 code it holds is text inside Markdown files, which the assistant writes into
 the project of the user. That code runs only on the machine of the user and
 writes only to the folder the user chooses.
@@ -285,12 +317,18 @@ def directory_edition() -> dict:
             "and replace the parts marked REPLACE.",
             "train.py", (SKILL / "assets" / "train_template.py").read_text()),
         refs / "colab-notebook.md": directory_colab_md(),
+        DIR_AUDIT / "SKILL.md": directory_audit_md(),
+        DIR_AUDIT / "references" / "audit-script.md": reference(
+            "The audit script", "Reads Python files and notebooks without running them and lists, with "
+            "file and line, what a vanished machine would break. The skill explains how to read its output.",
+            "perennial_audit.py", (REPO / "src" / "perennial_audit.py").read_text()),
     }
 
 
 def generated() -> dict:
     files = {
         SKILL / "scripts" / "perennial.py": (REPO / "src" / "perennial.py").read_text(),
+        AUDIT / "scripts" / "perennial_audit.py": (REPO / "src" / "perennial_audit.py").read_text(),
         SKILL / "assets" / "colab_template.ipynb": notebook(),
     }
     files.update(directory_edition())

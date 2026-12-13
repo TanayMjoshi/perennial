@@ -58,7 +58,7 @@ try:  # NumPy is optional — we only touch it if it's importable.
 except Exception:  # pragma: no cover
     _np = None
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 # Clock for the time-based cadence. A module-level name so that tests can
 # replace it.

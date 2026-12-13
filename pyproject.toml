@@ -24,6 +24,9 @@ dependencies = []
 [project.optional-dependencies]
 test = ["pytest>=7", "numpy", "pyyaml"]
 
+[project.scripts]
+perennial-audit = "perennial_audit:main"
+
 [project.urls]
 Homepage = "https://github.com/TanayMjoshi/perennial"
 Walkthrough = "https://perennial-ml.vercel.app"
@@ -31,7 +34,7 @@ Walkthrough = "https://perennial-ml.vercel.app"
 [tool.setuptools]
 package-dir = { "" = "src" }
 # resumable_trainer is the old import name, kept so that existing code and articles keep working.
-py-modules = ["perennial", "resumable_trainer"]
+py-modules = ["perennial", "perennial_audit", "resumable_trainer"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
